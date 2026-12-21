@@ -1,0 +1,42 @@
+/* Pradip Machine Tools -- lightweight scroll + hover animation layer.
+   Added independently of the built app bundle: section-level reveal on
+   scroll, plus a subtle hover lift on existing interactive elements.
+   Respects prefers-reduced-motion. */
+
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1);
+    will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    a.transition,
+    button.transition {
+          transition-property: color, background-color, border-color, transform, box-shadow;
+          transition-duration: .25s;
+    }
+
+    a.transition:hover,
+    button.transition:hover {
+          transform: translateY(-2px);
+    }
+
+    a.transition:active,
+    button.transition:active {
+          transform: translateY(0);
+    }
+}
